@@ -45,7 +45,7 @@
 - **新版系统桌面与暗黑模式适配**：兼容旧版 `OplusPopupContainerWithArrow` 与新版 ColorOS 系统桌面 `17.6.5+`（`COUIPopupListWindowContainer`），长按菜单标语文字、圆点标记、半透明毛玻璃面板与按压波纹均自动适配浅色/暗黑模式。
 - **菜单外观定制**：提供半透明菜单、紧凑菜单、视觉舒适（紧凑模式下减少约 35% 底部空白）与关闭全屏背景模糊开关。
 - **系统菜单项管理**：支持移除“更多”入口、隐藏应用快捷方式，以及按需隐藏隐私锁、关闭隐私锁、应用详情、分享、编辑、卸载与服务卡片等系统菜单项。
-- **配置无损沿用**：沿用原有 `Settings.Global` 配置键，从原版切换至本分支时自动保留已设置的标语规则与偏好。
+- **配置无损迁移**：改用 LibXposed `RemotePreferences` 跨进程存储（无需 `su` / Root 权限），首次连接时自动迁移原有 `Settings.Global` 配置。
 
 ---
 
@@ -68,8 +68,7 @@
 
 - **适用系统**：ColorOS 系统桌面（`com.android.launcher`，支持 ColorOS 16 及新版系统桌面 `17.6.5+`）
 - **环境要求**：
-  - Root 方案：KernelSU / APatch / Magisk（应用需 Root 权限读写系统桌面跨进程配置）
-  - 框架版本：支持 LibXposed API 101+ 的 LSPosed
+  - 框架版本：支持 LibXposed API 101+ 与 `RemotePreferences` 的 LSPosed（应用本身不再需要 Root 授权）
 
 ---
 
@@ -78,7 +77,7 @@
 1. 前往 [LSPosed 官方 Releases 页面](https://github.com/Xposed-Modules-Repo/io.github.marukon.lauso/releases) 下载最新 `LauSo-v*.apk` 并安装。
 2. 如设备此前安装了原版 `dev.bucket.launcherslogan`，请先在 LSPosed 中停用或卸载原版，避免重复 Hook 冲突。
 3. 在 LSPosed 中启用本模块，作用域勾选 **系统桌面（`com.android.launcher`）**。
-4. 重启系统桌面（或重启设备）后打开 **LauSo** 完成环境与 Root 检查。
+4. 重启系统桌面（或重启设备）后打开 **LauSo** 确认框架作用域与远程配置服务已就绪。
 5. 点击右下角添加应用规则，填写应用包名与主标语（副标语、点击气泡可选），返回桌面长按对应图标即可查看效果。
 
 ---
